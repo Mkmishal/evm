@@ -1,0 +1,87 @@
+{% load static %}
+<html lang="en">
+<head>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+   <link rel="stylesheet" href="{% static 'styles/styles.css' %}">
+  <title>WVM - {{ current_post_name }}</title>
+</head>
+<style>
+  body{
+    background-color: rgb(60, 255, 0);
+  }
+  .post-title {
+    text-align: center;
+    font-family: sans-serif;
+    font-weight: bold;
+    font-size: 24px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+</style>
+<body>
+<div class="evm-container">
+    <div class="blueboxtop"></div>
+    
+    <div class="post-title">POST: {{ current_post_name }}</div>
+    
+    <div class="top"></div>
+    <div class="sidebar"></div>
+    
+    {% for candidate in candidates %}
+        <div class="candidate-row">
+            <div class="candidate-info">
+                <div class="symbol">
+                    {% if candidate.Symbol %}
+                        <img src="{{ candidate.Symbol.url }}" alt="Symbol" style="width: 40px; height: 40px; object-fit: contain;">
+                    {% else %}
+                        🗳️
+                    {% endif %}
+                </div>
+                <div>{{ candidate.Candidate }}</div>
+            </div>
+            <div class="buttonsymbolbox">
+                <div class="circle"></div>
+                <form action="{% url 'recordvote' candidate.id %}" method="post">
+                    {% csrf_token %}
+                    <button class="vote-button" type="submit" onclick="showVote('{{ candidate.Candidate }}')"></button>
+                </form>
+            </div>
+        </div>
+    {% endfor %}
+    
+    <div class="vvpat" id="vvpat-output">VVPAT: Your vote will appear here.</div>
+    <div class="blueboxbottom"></div>
+</div>
+
+  <script>
+    // Your existing VVPAT function
+    function showVote(name) {
+      const output = document.getElementById("vvpat-output");
+      output.textContent = `VVPAT: You voted for ${name}`;
+    }
+
+    // NEW: Background Status Checker
+    // Grab the current index from Django
+    const pageIndex = parseInt("{{ current_index|default:0 }}", 10);
+
+    setInterval(function() {
+        fetch('/api/check-status/')
+            .then(response => response.json())
+            .then(data => {
+                // If the database index no longer matches the page's index,
+                // it means the admin changed the state or another vote was cast.
+                if (data.current_index !== pageIndex) {
+                    // Reload the page instantly to show the new candidates or success screen
+                    window.location.reload(); 
+                }
+            })
+            .catch(error => {
+                console.error("Polling error:", error);
+            });
+    }, 2000); // Checks every 1.5 seconds
+  </script> 
+</body>
+</html>

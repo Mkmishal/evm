@@ -1,0 +1,165 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background: #e8f0fe;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 900px;
+    margin: 10;
+}
+
+.evm-container {
+    background: #e7e5e5;
+    width: 600px;          /* 1 unit width */
+    height: 100%;         /* 2 units height */
+    border: 4px solid #aaa7a7;
+    border-radius: 5px;
+    padding: 40px 10px 0px 0px;
+    box-shadow: 4px 4px 20px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+    overflow-y: auto;
+
+}
+.candidate-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0px 0;
+    padding: 0px;
+    margin-left: 30px;
+    border-bottom: 0.1px solid #8b8b8b;
+    border-top: 0.1px solid #8b8b8b;
+    border-left: 0.1px solid #8b8b8b;
+    background: #fff;
+    border-radius: 0px;
+    box-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+}
+
+.candidate-info {
+    display: flex;
+    padding: 10px;
+    align-items: center;
+    gap: 10px;
+}
+
+.symbol {
+    width: 32px;
+    height: 32px;
+    background: #ccc;
+    border: 1px solid #888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    border-radius: 4px;
+}
+
+.vote-button {
+    background-color: #0618be;
+    color: white;
+    border: 1px solid #000000;
+    padding: 20px;
+    width: 80px;
+    height: 100%;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.vvpat {
+    margin-top: 20px;
+    background: #fff;
+    border: 2px dashed #999;
+    padding: 10px;
+    text-align: center;
+    font-style: italic;
+    color: #555;
+    min-height: 40px;
+    border-radius: 6px;
+}
+.circle{
+    background-color: #f51b1b;
+    color: white;
+    border: 1px solid #000000;
+    padding: 12px;
+    width: 2px;
+    height: 2px;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.buttonsymbolbox{
+    display: flex;
+    flex-direction: row;
+    padding: 10px;
+    padding-right: 30px;
+    gap: 10px;
+    align-items: center;
+    background-color: #e7e5e5;
+    border-left: 5px solid rgb(204, 204, 204);
+}
+.top{
+    align-items: center;
+    justify-content: space-between;
+    margin: 0px 0;
+    padding: 12px;
+    border-right: 0.1px solid #8b8b8b;
+    border-top: 0.1px solid #8b8b8b;
+    border-left: 0.1px solid #8b8b8b;
+    background: #fff;
+    width: 69%;
+    border-radius: 0px;
+}
+.sidebar{
+    display: flex;
+    background-color: white;
+    width: 30px;
+    height: 750px;
+    position: absolute;
+    border-right: 0.1px solid #8b8b8b;
+    border-top: 0.1px solid #8b8b8b;
+    padding: 0px;
+}
+.blueboxtop{
+    position: absolute;
+    margin-left: 465px;
+    background-color: #0618be;
+    padding: 20px;
+    width: 50px;
+    margin-top: -45px;
+}
+.blueboxbottom{
+    position: absolute;
+    margin-left: 465px;
+    background-color: #0618be;
+    padding: 20px;
+    width: 50px;
+    margin-top: -50px;
+}
+form{
+    margin: 0;
+}
+.buttonsymbolbox:hover .circle,
+.buttonsymbolbox:hover .vote-button {
+    background-color: #28a745; /* or whatever color */
+    transform: scale(1.1);
+}
+.candidate-row:hover {
+  background-color: #e6f7ff;
+}
+
+.candidate-row:hover .circle {
+  background-color: #28a745;
+  transform: scale(1.1);
+}
+
+.candidate-row:hover .vote-button {
+  background-color: #28a745;
+  box-shadow: 0 0 8px #28a745;
+  transform: scale(1.1);
+}
+
+.candidate-row:hover .symbol {
+  transform: scale(1.2);
+  transition: transform 0.3s;
+}

@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta charset="UTF-8" />
+  <title>Vote Successful</title>
+  
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #e8f0fe;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      max-width: 400px;
+    }
+
+    .card img {
+      width: 100px;
+      height: auto;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      color: #28a745;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 1rem;
+      color: #333;
+    }
+    
+    .spinner-text {
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: #888;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <img src="{% static 'images/inked-finger.png' %}" alt="Voting Hand" />
+    <h2>Vote Recorded!</h2>
+    <p>Your vote has been successfully submitted.</p>
+    <div class="spinner-text">Waiting for machine to be unlocked...</div>
+  </div>
+
+  <script>
+    setInterval(function() {
+        fetch('/api/check-status/')
+            .then(response => response.json())
+            .then(data => {
+                if (data.current_index === 0) {
+                    window.location.href = "{% url 'display' %}"; 
+                }
+            })
+            .catch(error => console.error("Polling error:", error));
+    }, 1500);
+  </script>
+
+  <script>
+    // Play a 2-second beep immediately when the page loads
+    window.onload = function() {
+        // Create the audio context
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioContext();
+
+        // Create an oscillator (the sound generator)
+        const oscillator = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+
+        // Set the type of sound ('sine', 'square', 'sawtooth', 'triangle')
+        // 'square' sounds the most like an electronic buzzer/EVM machine
+        oscillator.type = 'square'; 
+        
+        // Set the pitch (Frequency). 800Hz is a standard alert beep.
+        oscillator.frequency.setValueAtTime(800, audioCtx.currentTime); 
+
+        // Set the volume (0.1 is 10% volume, so it isn't deafening)
+        gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+
+        // Connect everything to the speakers
+        oscillator.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        // Start the beep
+        oscillator.start();
+
+        // Stop the beep after exactly 2 seconds
+        oscillator.stop(audioCtx.currentTime + 2);
+    };
+  </script>
+
+</body>
+</html>
