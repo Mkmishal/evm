@@ -225,15 +225,44 @@ a {
     </form>
 </div>
 <script>
+    // Flag to ensure we only start the 5-second timer once
+    let isCountdownStarted = false;
+
     // Silently check the machine status every 1.5 seconds
     setInterval(function() {
         fetch('/api/check-status/')
             .then(response => response.json())
             .then(data => {
-                // Update the status text dynamically without reloading the page!
+                // 1. Update the status text dynamically
                 const statusElement = document.getElementById('live-status');
                 if (statusElement) {
                     statusElement.innerText = "Machine Status: " + data.status_text;
+                }
+
+                // 2. NEW: Auto-Restart Logic
+                if (data.status_text === "VOTING FINISHED") {
+                    // If the timer hasn't started yet, start it now!
+                    if (!isCountdownStarted) {
+                        isCountdownStarted = true; // Lock the flag
+                        
+                        // Change text to show the countdown is happening
+                        if (statusElement) {
+                            statusElement.innerText += " (Auto-restarting in 5s...)";
+                        }
+
+                        // Wait exactly 5000 milliseconds (5 seconds)
+                        setTimeout(function() {
+                            // Find the start button and simulate a mouse click
+                            const startButton = document.querySelector('.btn-start');
+                            if (startButton) {
+                                startButton.click();
+                            }
+                        }, 5000);
+                    }
+                } else {
+                    // If the status is anything else (like Voting for President), 
+                    // reset the flag so it's ready for the next person.
+                    isCountdownStarted = false;
                 }
             })
             .catch(error => {
